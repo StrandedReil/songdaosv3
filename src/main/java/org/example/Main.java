@@ -1,17 +1,39 @@
 package org.example;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
-    static void main() {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        IO.println(String.format("Hello and welcome!"));
+import org.example.dao.CategoryDao;
+import org.example.dao.SongDao;
+import org.example.db.DatabaseInitializer;
+import org.example.model.Category;
+import org.example.model.Song;
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            IO.println("i = " + i);
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        DatabaseInitializer initializer = new DatabaseInitializer();
+        initializer.createTableIfNeeded();
+
+
+        // categories test
+
+
+        SongDao songDao = new SongDao();
+
+
+        List<Song> listOfSongsWithCategory = songDao.findAllWithCategory();
+        for (int i = 0; i < listOfSongsWithCategory.size(); i++) {
+            System.out.println(listOfSongsWithCategory.get(i)); // shows id=0 cuz im not returning ids
         }
+        System.out.println();
+        List<Song> songsWithCategoryRock = songDao.findByCategoryId(1);
+        for (Song songs: songsWithCategoryRock){
+            System.out.println(songs);
+        }
+        System.out.println();
+
+        SongDao.updateTitle(4, "Good Hello Bye");
+
+        SongDao.deleteById(5);
+
     }
 }
